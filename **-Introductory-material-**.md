@@ -1,5 +1,8 @@
 ## Online Material
 
+[Neuromatch Computational Neuroscience course](https://neuromatch.io/open-education-resources/)
+[Neuromatch NeuroAI course](https://neuromatch.io/open-education-resources/)
+
 ## Papers
 
 ### Visual Neuroscience
@@ -8,3 +11,5 @@
 ### Spiking modeling
 ### Machine learning
 ### Visual prosthetics
+
+## MFF Courses to consider
