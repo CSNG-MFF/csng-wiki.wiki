@@ -1,3 +1,3 @@
-## [General info]()
-## [Study material]()
-## [Computing resources]()
+### [General info]()
+### [Study material]()
+### [Computing resources]()
