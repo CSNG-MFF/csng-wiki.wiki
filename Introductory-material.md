@@ -29,6 +29,6 @@
 # MFF Courses to consider. 
 
 1. [Introduction to Computational Neuroscience I (NAIL087)](https://is.cuni.cz/studium/predmety/index.php?id=bf8d01964eeab243325c3f136eb1e0f3&tid=&do=predmet&kod=NAIL087)
-2. [Introduction to Computational Neuroscience II (NAIL087)](https://is.cuni.cz/studium/predmety/index.php?id=bf8d01964eeab243325c3f136eb1e0f3&tid=&do=predmet&kod=NAIL088)
+2. [Introduction to Computational Neuroscience II (NAIL088)](https://is.cuni.cz/studium/predmety/index.php?id=bf8d01964eeab243325c3f136eb1e0f3&tid=&do=predmet&kod=NAIL088)
 3. [Seminar in Computational Neuroscience(NAIL128)](https://is.cuni.cz/studium/predmety/index.php?id=bf8d01964eeab243325c3f136eb1e0f3&tid=&do=predmet&kod=NAIL128)
 
