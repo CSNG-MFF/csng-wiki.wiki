@@ -1,8 +1,8 @@
 ## Online Material
 
-[Neuromatch Computational Neuroscience course](https://neuromatch.io/open-education-resources/)
+1. [Neuromatch Computational Neuroscience course](https://neuromatch.io/open-education-resources/)
 
-[Neuromatch NeuroAI course](https://neuromatch.io/open-education-resources/)
+2. [Neuromatch NeuroAI course](https://neuromatch.io/open-education-resources/)
 
 ## Papers
 
@@ -13,12 +13,12 @@
 
 
 ### Visual Neuroscience
-[Hubel and  Wiesel Ferrier lecture: Functional architecture of macaque monkey visual cortex](https://pubmed.ncbi.nlm.nih.gov/20635/)
+5. [Hubel and  Wiesel Ferrier lecture: Functional architecture of macaque monkey visual cortex](https://pubmed.ncbi.nlm.nih.gov/20635/)
 
 ### Spiking modeling
 
-1. [Assessment of optogenetically-driven strategies for prosthetic restoration of cortical vision in large-scale neural simulation of V1](https://www.nature.com/articles/s41598-021-88960-8) 
-2. [A comprehensive data-driven model of cat primary visual cortex.](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012342)
+5. [Assessment of optogenetically-driven strategies for prosthetic restoration of cortical vision in large-scale neural simulation of V1](https://www.nature.com/articles/s41598-021-88960-8) 
+6. [A comprehensive data-driven model of cat primary visual cortex.](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012342)
 
 
 ### Machine learning
