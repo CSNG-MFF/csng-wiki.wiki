@@ -1,10 +1,10 @@
-## Online Material
+# Online Material
 
 1. [Neuromatch Computational Neuroscience course](https://neuromatch.io/open-education-resources/)
 
 2. [Neuromatch NeuroAI course](https://neuromatch.io/open-education-resources/)
 
-## Papers
+# Papers
 
 1. [Pattern completion and disruption characterize contextual modulation in the visual cortex](https://www.biorxiv.org/content/10.1101/2023.03.13.532473v2)
 2. [Learning invariance manifolds of visual sensory neurons. NeurIPS Workshop on Symmetry and Geometry in Neural Representations](https://proceedings.mlr.press/v197/baroni23a.html)
@@ -23,4 +23,4 @@
 ### Machine learning
 ### Visual prosthetics
 
-## MFF Courses to consider
+# MFF Courses to consider
