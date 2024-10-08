@@ -7,6 +7,7 @@
 # Books
 
 1. Dayan & Abbott (2005) Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems
+2. [Neuroscience: Exploring the Brain, 3rd Edition](https://www.amazon.com/Neuroscience-Exploring-Mark-F-Bear/dp/0781760038/ref=pd_sbs_d_sccl_1_2/144-8615524-9696456?pd_rd_w=dNj0b&content-id=amzn1.sym.156274ff-6322-443d-8bbf-ab3ed87e382f&pf_rd_p=156274ff-6322-443d-8bbf-ab3ed87e382f&pf_rd_r=08M3BJX20H1S9265H4J1&pd_rd_wg=tevXf&pd_rd_r=4b40dc3a-7c0d-457c-8fe3-25c3a0ce3f3b&pd_rd_i=0781760038&psc=1)
 
 # Papers
 
@@ -26,6 +27,7 @@
 4. [Inception loops discover what excites neurons most using deep predictive models](https://www.nature.com/articles/s41593-019-0517-x)
 5. [Learning invariance manifolds of visual sensory neurons. NeurIPS Workshop on Symmetry and Geometry in Neural Representations](https://proceedings.mlr.press/v197/baroni23a.html)
 6. [Retrospective for the Dynamic Sensorium Competition for predicting large-scale mouse primary visual cortex activity from videos](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11261979/pdf/nihpp-2407.09100v1.pdf)
+7. [A Unifying Principle for the Functional Organization of Visual Cortex](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10245753/)
 
 
 
