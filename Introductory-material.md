@@ -36,7 +36,8 @@
 ### Visual prosthetics
 
 1. [Assessment of optogenetically-driven strategies for prosthetic restoration of cortical vision in large-scale neural simulation of V1](https://www.nature.com/articles/s41598-021-88960-8) 
-
+2. [Visual percepts evoked with an intracortical 96-channel microelectrode array inserted in human occipital cortex](https://www.jci.org/articles/view/151331)
+3. [Shape perception via a high-channel-count neuroprosthesis in monkey visual cortex](https://www.science.org/doi/10.1126/science.abd7435)
 
 # MFF Courses to consider. 
 
