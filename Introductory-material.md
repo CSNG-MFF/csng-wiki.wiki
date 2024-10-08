@@ -14,6 +14,7 @@
 ### Visual Neuroscience
 
 1. [Hubel and  Wiesel Ferrier lecture: Functional architecture of macaque monkey visual cortex](https://pubmed.ncbi.nlm.nih.gov/20635/)
+2. [ A functional and perceptual signature of the second visual area in primates.](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3710454/)
 
 ### Spiking modeling
 
@@ -22,12 +23,13 @@
 ### Machine learning
 
 1. [Data-Driven Approaches to Understanding Visual Neuron Activity](https://www.annualreviews.org/content/journals/10.1146/annurev-vision-091718-014731)
-2. [Pattern completion and disruption characterize contextual modulation in the visual cortex](https://www.biorxiv.org/content/10.1101/2023.03.13.532473v2)
-3. [Deep convolutional models improve predictions of macaque V1 responses to natural images](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006897)
-4. [Inception loops discover what excites neurons most using deep predictive models](https://www.nature.com/articles/s41593-019-0517-x)
-5. [Learning invariance manifolds of visual sensory neurons. NeurIPS Workshop on Symmetry and Geometry in Neural Representations](https://proceedings.mlr.press/v197/baroni23a.html)
-6. [Retrospective for the Dynamic Sensorium Competition for predicting large-scale mouse primary visual cortex activity from videos](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11261979/pdf/nihpp-2407.09100v1.pdf)
-7. [A Unifying Principle for the Functional Organization of Visual Cortex](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10245753/)
+2. [The Quest for an Integrated Set of Neural Mechanisms Underlying Object Recognition in Primates](https://www.annualreviews.org/content/journals/10.1146/annurev-vision-112823-030616)
+3. [Pattern completion and disruption characterize contextual modulation in the visual cortex](https://www.biorxiv.org/content/10.1101/2023.03.13.532473v2)
+4. [Deep convolutional models improve predictions of macaque V1 responses to natural images](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1006897)
+5. [Inception loops discover what excites neurons most using deep predictive models](https://www.nature.com/articles/s41593-019-0517-x)
+6. [Learning invariance manifolds of visual sensory neurons. NeurIPS Workshop on Symmetry and Geometry in Neural Representations](https://proceedings.mlr.press/v197/baroni23a.html)
+7. [Retrospective for the Dynamic Sensorium Competition for predicting large-scale mouse primary visual cortex activity from videos](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11261979/pdf/nihpp-2407.09100v1.pdf)
+8. [A Unifying Principle for the Functional Organization of Visual Cortex](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10245753/)
 
 
 
