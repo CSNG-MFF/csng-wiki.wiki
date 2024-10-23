@@ -57,24 +57,34 @@ This function exports data from a Mozaik datastore to an HDF5 file. It organizes
 
 #### Process
 
-1. **Retrieve Model Information**: 
-   - Extracts model parameters and additional information from the base folder. This involves reading files that contain default and modified parameters, as well as general information about the simulation.
-   - The function distinguishes between default and modified parameters, allowing for the separation or merging of these parameters based on user preference.
+## Exporting Data to HDF5
 
-2. **Classify Stimulus Parameters**: 
-   - Analyzes the list of stimuli to classify their parameters into constant and varying categories. This classification helps in organizing the data efficiently in the HDF5 structure.
-   - Constant parameters are those that remain unchanged across all stimuli, while varying parameters differ and are sorted to facilitate data organization.
+The `export_from_datastore_to_hdf5` function is designed to export data from a Mozaik datastore into an HDF5 file, providing a structured and efficient way to store and retrieve large datasets. All essential information is stored as metadata within the HDF5 file.
 
-3. **Create HDF5 Structure**: 
-   - Initializes the HDF5 file structure, creating groups and subgroups for models and stimuli. This structure is designed to reflect the hierarchical nature of the data.
-   - Metadata such as parameters, stimulus names, and data types are added as attributes to the relevant groups, providing context for the stored data.
+### Parameters
 
-4. **Extract and Save Data**: 
-   - Iterates over each sheet (layer) in the simulation, extracting the relevant data based on the specified data type (e.g., mean rates, spiketrains).
-   - The data is reshaped and reordered according to the varying parameters, ensuring that it is stored in a consistent and accessible format within the HDF5 file.
+- **`data_store`**: The datastore containing simulation data.
+- **`st_name`**: The name of the stimulus to be exported.
+- **`data_type`**: The type of data to be exported, such as 'mean_rates', 'spiketrains', or 'segments'.
+- **`cut_start`** and **`cut_end`**: Optional parameters that define the time window for data extraction.
 
-5. **Add Stimuli Dataset**: 
-   - Adds a dataset for the stimuli, including indices that allow for the reordering of stimuli based on varying parameters. This ensures that the data can be accessed and analyzed in a meaningful way.
+### Process Overview
+
+The exporting process is composed of multiple steps. Here we provide a high-level overview:
+
+1. **Model Information Retrieval**:
+   - The process begins by setting up the necessary paths and loading model parameters from the base folder specified in the datastore. This is achieved using the `get_model_info_and_parameters` function. Differences between modified and default parameters are identified, and PyNN distribution parameters are serialized using the `serialize_parameters` function to ensure they can be stored as metadata.
+
+2. **Parameter Classification**:
+   - The function analyzes the list of stimuli to classify their parameters into constant and varying categories using the `classify_stimulus_parameters_into_constant_and_varying` function. Constant parameters remain unchanged across all stimuli, while varying parameters differ and are sorted to facilitate data organization.
+
+3. **HDF5 Structure Creation**:
+   - A new HDF5 file is initialized in the base folder. Metadata such as default parameters, simulation info, sheet names, stimulus name, and data type are added as attributes to the root of the file. For each model configuration, a subgroup is created using the `create_hdf5_structure` function. If no parameters are modified, this subgroup is named 'default'; otherwise, it is named based on the modified parameters. Within each model subgroup, a stimuli subgroup is created for the specified stimulus, storing both varying and constant parameters as attributes.
+
+4. **Data Extraction and Storage**:
+   - The function iterates over each sheet in the datastore to extract relevant data segments using the `extract_sheet_data_and_save_to_h5py` function. Depending on the specified data type and optional time window, the data is reshaped and reordered according to the varying parameters. This reshaped data is then stored in the appropriate subgroup within the HDF5 file.
+
+ **Stimuli Dataset Addition**: Finally, the function adds two datasets: `stimuli` and `stimuli_idx`. The `stimuli` dataset lists all stimuli, providing essential context for interpreting the response data. The `stimuli_idx` dataset mirrors the shape of the sheet-specific response datasets (up to the last dimension) and is used to accurately link each stimulus to its corresponding response data.
 
 ### `merge_hdf5_files`
 
