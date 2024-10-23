@@ -206,9 +206,11 @@ stimuli, responses = get_stimulus_response_pairs(file_path, model_key, stim_key,
 print(stimuli.shape)
 print(responses.shape)
 ```  
-<!--
-### PyTorch DataLoader Example
 
+### PyTorch DataLoader Example
+TO BE WRITTEN
+
+<!--
 To efficiently load data from HDF5 files into PyTorch, you can create a custom `Dataset` class and use a `DataLoader`. Below is an example of how to access stimuli and responses from an HDF5 file using PyTorch.
 
 ```python
