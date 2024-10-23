@@ -222,8 +222,6 @@ class HDF5Dataset(Dataset):
         self.stimuli = self.file['stimuli'][:]
         self.responses = self.file['responses'][:]
 
--->
-
     def __len__(self):
         return len(self.stimuli)
 
@@ -242,3 +240,4 @@ for batch in dataloader:
 ```
 
 This example demonstrates how to create a PyTorch `Dataset` that reads from an HDF5 file, allowing you to use PyTorch's `DataLoader` for efficient data loading and batching.
+-->
