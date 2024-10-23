@@ -84,7 +84,7 @@ The exporting process is composed of multiple steps. Here we provide a high-leve
 4. **Data Extraction and Storage**:
    - The function iterates over each sheet in the datastore to extract relevant data segments using the `extract_sheet_data_and_save_to_h5py` function. Depending on the specified data type and optional time window, the data is reshaped and reordered according to the varying parameters. This reshaped data is then stored in the appropriate subgroup within the HDF5 file.
 
- **Stimuli Dataset Addition**: Finally, the function adds two datasets: `stimuli` and `stimuli_idx`. The `stimuli` dataset lists all stimuli, providing essential context for interpreting the response data. The `stimuli_idx` dataset mirrors the shape of the sheet-specific response datasets (up to the last dimension) and is used to accurately link each stimulus to its corresponding response data.
+ 5. **Stimuli Dataset Addition**: Finally, the function adds two datasets: `stimuli` and `stimuli_idx`. The `stimuli` dataset lists all stimuli, providing essential context for interpreting the response data. The `stimuli_idx` dataset mirrors the shape of the sheet-specific response datasets (up to the last dimension) and is used to accurately link each stimulus to its corresponding response data.
 
 ### `merge_hdf5_files`
 
