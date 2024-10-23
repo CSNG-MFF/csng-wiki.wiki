@@ -102,17 +102,17 @@ This function merges multiple HDF5 files into a single file, assuming they were 
 - Exactly one varying parameter should have distinct, non-overlapping values across files to enable meaningful data aggregation. If no such parameter exists, or if multiple parameters differ, or if values overlap, the merge is skipped.
 
 
-## Usage Guide
+# Usage Guide
 
-### Generating an HDF5 File from a Single Dataset
+## Generating an HDF5 File from a Single Dataset
 
 To generate an HDF5 file from a single dataset, use the `export_from_datastore_to_hdf5` function. This function will organize the data into a hierarchical structure within the HDF5 file, making it easy to store and retrieve.
 
-### Generating a Merged HDF5 File
+## Generating a Merged HDF5 File
 
 To generate a merged HDF5 file from multiple files, use the `merge_hdf5_files` function. This is particularly useful for aggregating data from simulations with varying parameters, such as those generated in a Mozaik parameter search.
 
-### Accessing Data
+## Accessing Data
 
 To access data stored in the HDF5 files, you can use the `h5py` library in Python. Below is a minimal example demonstrating how to read data from an HDF5 file.
 
