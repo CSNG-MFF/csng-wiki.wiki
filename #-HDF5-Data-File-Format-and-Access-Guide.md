@@ -194,7 +194,6 @@ def get_stimulus_response_pairs(file_path, model_key, stim_key, sheet, indices):
         response_dataset = subgroup[sheet]
         responses = response_dataset[indices]
         return stimuli, responses
-```  
 
 # Example usage:
 file_path = 'path/to/your/hdf5/file.h5'  # Replace with your actual file path
@@ -206,8 +205,7 @@ indices = np.array([1, 3])  # Example list of indices
 stimuli, responses = get_stimulus_response_pairs(file_path, model_key, stim_key, sheet, indices)
 print(stimuli.shape)
 print(responses.shape)
-
-
+```  
 
 ### PyTorch DataLoader Example
 
