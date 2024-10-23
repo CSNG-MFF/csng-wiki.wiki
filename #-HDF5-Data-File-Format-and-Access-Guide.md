@@ -120,7 +120,7 @@ To generate a merged HDF5 file from multiple files, use the `merge_hdf5_files` f
 
 To access data stored in the HDF5 files, you can use the `h5py` library in Python. Below is a minimal example demonstrating how to read data from an HDF5 file.
 
-#### Minimal Example
+#### Minimal Example: how to access to parameters and datasets
 
 ```python
 import h5py
@@ -154,6 +154,60 @@ with h5py.File('path/to/your/hdf5_file.h5', 'r') as f:
             print(f"Stimuli: {stimuli}")
             print(f"Stimuli Indices: {stimuli_idx}")
 ```
+
+#### Minimal example: how to load a specific pair stimulus-response
+
+```python
+import h5py
+import numpy as np
+import matplotlib.pyplot as plt
+
+def get_stimulus_response_pairs(file_path, model_key, stim_key, sheet, indices):
+    """
+    Access specific pairs of stimuli and responses in the HDF5 file.
+    
+    Parameters:
+    file_path (str): Path to the HDF5 file
+    model_key (str): Key for the model subgroup
+    stim_key (str): Key for the stimulus subgroup
+    sheet (str): Name of the sheet (e.g., 'V1_Exc_L23')
+    indices (tuple, array or list of int): Indices of the stimuli to retrieve. Length of indices must match the number of dimensions of the stimuli index dataset.
+    
+    Returns:
+    tuple: (stimuli, responses)
+    """
+    with h5py.File(file_path, 'r') as f:
+        # Convert indices to tuple
+        indices = tuple(indices)
+
+        # Navigate to the specific subgroup
+        subgroup = f[model_key][stim_key]
+        
+        # Get the stimuli
+        stimuli_idx_dataset = subgroup['stimuli_idx'][:]
+        stimuli_dataset = subgroup['stimuli'][:]
+      
+        stimulus_idx = stimuli_idx_dataset[indices]
+        stimuli = stimuli_dataset[stimulus_idx]
+        
+        # Get the responses
+        response_dataset = subgroup[sheet]
+        responses = response_dataset[indices]
+        return stimuli, responses
+```  
+
+# Example usage:
+file_path = 'path/to/your/hdf5/file.h5'  # Replace with your actual file path
+model_key = 'default'
+stim_key = 'NaturalImage'
+sheet = 'V1_Exc_L23'
+indices = np.array([1, 3])  # Example list of indices
+
+stimuli, responses = get_stimulus_response_pairs(file_path, model_key, stim_key, sheet, indices)
+print(stimuli.shape)
+print(responses.shape)
+
+
 
 ### PyTorch DataLoader Example
 
