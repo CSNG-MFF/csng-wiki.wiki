@@ -37,8 +37,8 @@ Once your public key added to Wintermute, you can log in by running the followin
 Your terminal should display: `username@wintermute:~$`
 
 To log into a specific node, you can use ssh forwarding the following way:
- - Open a terminal and run `ssh -L portNumber:nodeName:22 cagnol@wintermute.ms.mff.cuni.cz`, where nodeName is the name of the node you want to log in to (for example `w1`) and portNumber defines the local port through which you want to connect (for example `18000`).
- - Open a second terminal window and run with your appropriate username `ssh cagnol@localhost -p portNumber`
+ - Open a terminal and run `ssh -L portNumber:nodeName:22 username@wintermute.ms.mff.cuni.cz`, where nodeName is the name of the node you want to log in to (for example `w1`) and portNumber defines the local port through which you want to connect (for example `18000`).
+ - Open a second terminal window and run with your appropriate username `ssh username@localhost -p portNumber`
    This terminal window should now display: `username@nodeName:~$`
 
 # 3. Slurm usage guide
