@@ -1,4 +1,4 @@
-# Introduction
+# 1. Introduction
 
 This page describes how to access computer cluster Wintermute and how to use there our job-scheduler Slurm.
 
@@ -11,10 +11,10 @@ This page describes how to access computer cluster Wintermute and how to use the
       - [Running a job on Slurm](#job)
       - [Best usage practices](#usage)
       - [Running a Jupyter notebook](#jupyter)
-   4. [Using VSCode] (TODO LUCA)(#vscode)
+   4. [Using VSCode (TODO LUCA)](#vscode)
 
 
-# Wintermute
+# 2. Wintermute
 
 Wintermute is the CSNG group computer cluster. It is currently composed by 17 nodes, with the following specs:
 
@@ -23,8 +23,8 @@ Wintermute is the CSNG group computer cluster. It is currently composed by 17 no
 | w1-8,10,12  | 2 × AMD EPYC 7302  | 2 × 16       | 128 MB   | 126 GB |
 | w9          | 2 × AMD EPYC 7302  | 2 × 16       | 128 MB   | 512 GB |
 | w11         | 2 × AMD EPYC 7302  | 2 × 16       | 128 MB   | 320 GB |
-| w13-15      | 2 × AMD EPYC 9384X | 2 × 32       | 768 MB   | 1535 GB|
-| w16-17      | 2 × AMD EPYC 9384X | 2 × 32       | 768 MB   | 765 GB |
+| w13-15      | 2 × AMD EPYC 9384X | 2 × 32       | 768 MB   | 1536 GB|
+| w16-17      | 2 × AMD EPYC 9384X | 2 × 32       | 768 MB   | 768 GB |
 
 ## Setting-up an account on Wintermute
 
@@ -41,6 +41,14 @@ To log into a specific node, you can use ssh forwarding the following way:
  - Open a second terminal window and run with your appropriate username `ssh cagnol@localhost -p portNumber`
    This terminal window should now display: `username@nodeName:~$`
 
+# 3. Slurm usage guide
 
+Slurm (Simple Linux Utility for Resource Management) is an open-source job scheduler used to manage and allocate resources in high-performance computing (HPC) environments. It helps users submit, schedule, and monitor jobs on computing clusters.
 
+## Running a job on Slurm
 
+## Best usage practices
+
+## Running a Jupyter notebook
+
+# 4. Using VSCode
