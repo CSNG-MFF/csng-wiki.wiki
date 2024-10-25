@@ -19,7 +19,7 @@ Wintermute is the CSNG group computer cluster. It is currently composed by 17 no
 
 | Nodes       | CPU                          | Cores Number | L3 Cache | RAM    |
 |-------------|------------------------------|--------------|----------|--------|
-| head        | Intel(R) Xeon(R) Silver 4114 | 10           | 16 MB    | 8 GB   |
+| head        | Intel(R) Xeon(R) Silver 4114 | 4            | 16 MB    | 2 GB   |
 | w1-8,10,12  | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 126 GB |
 | w9          | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 512 GB |
 | w11         | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 320 GB |
@@ -99,6 +99,16 @@ The following slurm commands are also useful to manage jobs or get information o
 * `sinfo`: Provides an overview of the cluster's status, including available nodes, their state, and resource information.
 
 ## Running a Jupyter notebook through Slurm
+
+Connect to a specific node through ssh forwarding with the appropriate username and port numbers (for example 18000 and 1234):
+
+`ssh -L portLocal:nodeName:portDistant username@wintermute.ms.mff.cuni.cz`
+
+Run a Jupyter notebook on that node with srun:
+
+`srun --pty -w nodeName jupyter notebook --no-browser --port PortDistant --ip 0.0.0.0`
+
+Access the jupyter session through a web page using the following link: http://localhost:nodeName/
 
 # 4. Using VSCode
 
