@@ -108,7 +108,7 @@ Run a Jupyter notebook on that node with srun:
 
 `srun --pty -w nodeName jupyter notebook --no-browser --port PortDistant --ip 0.0.0.0`
 
-Access the jupyter session through a web page using the following link: http://localhost:nodeName/
+Access the jupyter session through a web page using the following link after replacing it with the suitable port number: http://localhost:portLocal/
 
 # 4. Using VSCode
 
