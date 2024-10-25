@@ -3,17 +3,17 @@
 This page describes how to access computer cluster Wintermute and how to use there our job-scheduler Slurm.
 
 # Table of Contents
-1. [ Introduction](#introduction)
-2. [ Wintermute usage guide](#wintermute)
-     - [Setting-up an account on Wintermute](#setting-up)
-     - [Logging to Wintermute](#logging)
-3. [Slurm usage guide](#slurm)
-     - [Running a job on Slurm](#job)
-     - [Running a Jupyter notebook](#jupyter)
-4. [Using VSCode (TODO LUCA)](#vscode)
-5. [Best usage practices](#usage)
+1. [Introduction](#introduction)
+2. [Wintermute usage guide](#wintermute-usage-guide)
+     - [Setting-up an account on Wintermute](#setting-up-an-account-on-wintermute)
+     - [Logging to Wintermute](#logging-to-wintermute)
+3. [Slurm usage guide](#slurm-usage-guide)
+     - [Running a job on Slurm](#running-a-job-on-slurm)
+     - [Running a Jupyter notebook](#running-a-jupyter-notebool)
+4. [Using VSCode (TODO LUCA)](#using-vscode)
+5. [Best usage practices](#best-usage-practices)
 
-# Wintermute
+# Wintermute usage guide
 
 Wintermute is the CSNG group computer cluster. It is currently composed by 17 nodes, with the following specs:
 
@@ -26,11 +26,11 @@ Wintermute is the CSNG group computer cluster. It is currently composed by 17 no
 | w13-15      | 2 × AMD EPYC 9384X           | 2 × 32       | 768 MB   | 1536 GB|
 | w16-17      | 2 × AMD EPYC 9384X           | 2 × 32       | 768 MB   | 768 GB |
 
-## Setting-up
+## Setting-up an account on Wintermute
 
 To set up an account on Wintermute, contact the IT admin (admin@ksvi.mff.cuni.cz) and send him your RSA public key after running `ssh-keygen` (https://man7.org/linux/man-pages/man1/ssh-keygen.1.html). The key should be located in the `$HOME/.ssh/id_rsa.pub` file.
 
-## Logging
+## Logging to Wintermute
 
 Once your public key added to Wintermute, you can log in by running the following command with your appropriate username:
 `ssh username@wintermute.ms.mff.cuni.cz`
@@ -41,11 +41,11 @@ To log into a specific node, you can use ssh forwarding the following way:
  - Open a second terminal window and run with your appropriate username `ssh username@localhost -p portNumber`
    This terminal window should now display: `username@nodeName:~$`
 
-# Slurm
+# Slurm usage guide
 
 Slurm (Simple Linux Utility for Resource Management) is an open-source job scheduler used to manage and allocate resources in high-performance computing (HPC) environments. It helps users submit, schedule, and monitor jobs on computing clusters. When running a command, a simulation, or a script on Wintermute, the task runs on the head-node, which has only a very limited amount of RAM. Every heavy job should be submitted on worker nodes through Slurm. Slurm documentation can be found [here](https://slurm.schedmd.com/).
 
-## job
+## Running a job on Slurm
 
 One can allocate ressources on Slurm for executing a job using the following commands:
  
@@ -98,7 +98,7 @@ The following slurm commands are also useful to manage jobs or get information o
 
 * `sinfo`: Provides an overview of the cluster's status, including available nodes, their state, and resource information.
 
-## Jupyter
+## Running a Jupyter notebook
 
 Connect to a specific node through ssh forwarding with the appropriate username and port numbers (for example 18000 and 1234):
 
@@ -110,9 +110,9 @@ Run a Jupyter notebook on that node with srun:
 
 Access the jupyter session through a web page using the following link after replacing it with the suitable port number: http://localhost:portLocal/
 
-# VSCode
+# Using VSCode
 
-# usage
+# Best usage practices
 
 If you have any issue or question regarding Wintermute or slurm that is not solved internally in the group, write a message to the IT admin (admin@ksvi.mff.cuni.cz).
 
