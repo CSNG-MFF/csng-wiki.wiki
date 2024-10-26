@@ -154,6 +154,9 @@ Prints the content of a specified dataset within an HDF5 file, including its sha
 ### `explore_hdf5`
 Explores the entire structure of an HDF5 file, printing all groups, datasets, and their attributes. This function is helpful for understanding the organization and metadata of the file.
 
+### `get_structure_hdf5` 
+Returns a dictionary representation of an HDF5 file's structure, detailing the type ('group' or 'dataset') and attributes of each object in the file. 
+
 ### `get_hdf5_group_list_of_attributes`
 Returns a list of attribute names for a specified HDF5 group or the file itself. This function aids in quickly identifying available metadata.
 
@@ -166,9 +169,123 @@ Compares the structure of two HDF5 files and returns the differences. This funct
 
 # Usage Guide
 
-## Generating an HDF5 File from a Single Dataset
+## Generating an HDF5 Files from Mozaik datasets
 
-To generate an HDF5 file from a single dataset, use the `export_from_datastore_to_hdf5` function. This function can be run just after the simulation has been run, and will organize the data into a hierarchical structure within the HDF5 file. 
+To generate an HDF5 file a mozaik dataset, use the `export_from_datastore_to_hdf5` function. This function can be run just after the simulation has been run, and will organize the data into a hierarchical structure within the HDF5 file. 
+
+### Example of complete simulation and exporting pipeline: 
+Below is an example of how to set up a complete simulation and export pipeline using Mozaik. This involves running a parameter search, executing the simulation, and exporting the results to an HDF5 file.
+
+#### `run_parameter_search.py`
+
+This script schedules a grid of jobs with different parameters iterating through the lists passed as values in the dictionary. In this way it's possible to perform model parameter seachers or to run multiple simulations showing different images (reccommended for memory reasons in the case one wants to show a very large number of stimuli to the model)
+
+Note that experiment parameters starts with 'experiments', whereas model parameters don't. 
+
+```python
+from mozaik.meta_workflow.parameter_search import CombinationParameterSearch, SlurmSequentialBackend
+import numpy as np
+if True:
+    start_image = 0
+    end_image = 4
+    experiment_images_dir = [0]
+    experiment_num_images = [2]
+    experiment_num_trials = [1]
+    experiment_num_skipped_images = list(np.arange(start_image, end_image, experiment_num_images[0])) 
+    CombinationParameterSearch(
+        SlurmSequentialBackend(
+            num_threads=1,
+            num_mpi=16,
+            path_to_mozaik_env="/home/baroni/virt_env/mozaik_v1paper/bin/activate",
+            slurm_options=[
+                "--hint=nomultithread",
+                "-J StaticImages",
+                "-N 1-1",
+                # "-x w[4-12, 16-17]", #add here nodes to exclude
+            ],
+        ),
+        {
+         #'model_parameter: [0, 1, 2]' <- model parameter its values in the different simulations
+         "experiments.images_dir": experiment_images_dir, # in this case it's [0] and will be linked later to a specific
+         "experiments.num_skipped_images": experiment_num_skipped_images, # in this case it's [0, 3] and makes the two simulation show different images
+         "experiments.num_images": experiment_num_images, # num images to show per simulation: in this case it's [2]
+         "experiments.num_trials": experiment_num_trials, # num of times images are shown: [2]
+        }
+    ).run_parameter_search()
+```
+
+#### `run.py`
+
+This script runs the simulation using the Mozaik framework and exports the data to an HDF5 file. 
+
+
+```python
+from mpi4py import MPI
+from model import SelfSustainedPushPull
+from experiments import create_experiment_of_StaticImages
+from mozaik.controller import run_workflow
+from mozaik.tools.export_to_h5py import export_from_datastore_to_H5py
+from pyNN import nest
+from mpi4py import MPI
+
+mpi_comm = MPI.COMM_WORLD
+
+import nest
+nest.Install("stepcurrentmodule")
+
+data_store, model = run_workflow(
+    f"V1_model_Dataset",
+    SelfSustainedPushPull,
+    create_experiment_of_StaticImages,
+)
+
+if mpi_comm.rank == 0:
+    export_from_datastore_to_H5py(data_store=data_store, st_name='StaticImage', data_type='mean_rates')
+```
+
+#### `experiment.py`
+
+This script defines the experiment setup, including the directory of images and the parameters for the static image measurement.
+
+```python
+
+from mozaik.experiments import *
+from mozaik.experiments.vision import *
+from mozaik.sheets.population_selector import RCRandomPercentage
+from parameters import ParameterSet
+
+
+def create_experiment_of_StaticImages(model, experiment_parameters):
+    images_dir = experiment_parameters['images_dir']
+    num_images = experiment_parameters['num_images']
+    num_trials = experiment_parameters['num_trials']
+    num_skipped_images = experiment_parameters['num_skipped_images']    
+
+    if images_dir is 0:
+        images_dir = "/projects/ImageDatasets/imagenet/all_imagenet_images"
+    if images_dir is 1:
+        images_dir = "/CSNG/baroni/mozaik-models/Images/gratings"
+
+    return [
+        NoStimulation(model, ParameterSet({"duration": 270})),
+        MeasureStaticImages(
+            model,
+            ParameterSet(
+                {
+                    "duration": 560,
+                    "images_dir": images_dir,
+                    "num_images": num_images,
+                    "image_display_duration": 560.0,
+                    "num_trials": num_trials,
+                    "num_skipped_images": num_skipped_images,
+                    "size": 11,
+                    'shuffle_stimuli': True, 
+                }
+            ),
+        ),
+    ]
+```
+
 
 ## Generating a Merged HDF5 File
 
