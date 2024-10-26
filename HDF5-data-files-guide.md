@@ -291,6 +291,17 @@ def create_experiment_of_StaticImages(model, experiment_parameters):
 
 To generate a merged HDF5 file from multiple files, use the `merge_hdf5_files` function. This is particularly useful for aggregating data from simulations with varying parameters, such as those generated in a Mozaik parameter search.
 
+```python
+from mozaik.tools.export_to_hdf5 import merge_hdf5_files
+
+# Paths to HDF5 files to merge
+file_list = ['file1.h5', 'file2.h5', 'file3.h5']
+# Path for the merged output file
+output_file = 'merged_file.h5'
+
+# Merge the files
+merge_hdf5_files(file_list, output_file)
+```
 ## Accessing Data
 
 To access data stored in the HDF5 files, you can use the `h5py` library in Python. Below is a minimal example demonstrating how to read data from an HDF5 file.
