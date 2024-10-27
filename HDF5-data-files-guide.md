@@ -59,11 +59,13 @@ The following describes the structure of an HDF5 file generated from a single Mo
 
 - **Datasets**: Each sheet within a stimulus subgroup contains datasets corresponding to the data type (e.g., mean rates, spiketrains).
 
-** DESCRIPTION OF THE DATASET - IE IT IS N-DIMENSIONAL ARRAY AND EXPLANATION WHAT THE DIMENSIONS ARE (E.G. LAST IS NEURONS) IS MISSING**
+**DESCRIPTION OF THE DATASET - IE IT IS N-DIMENSIONAL ARRAY AND EXPLANATION WHAT THE DIMENSIONS ARE (E.G. LAST IS NEURONS) IS MISSING**
 
 ### Differences in Merged HDF5 Files
 
-When multiple HDF5 files are merged, the following structural differences are observed:
+**SOME KIND OF BASIC DESCRIPTION WHAT IS THE IDEA OF MERGING - WHAT VERY BRIEFLY HAPPENS IS MISSING HERE**
+
+When multiple HDF5 files are merged, the following modifications to the original data happen:
 
 - **Root Attributes**:
   - `default_parameters`: In merged files, the `results_dir` entry is a list containing paths from all merged files.
@@ -77,20 +79,20 @@ When multiple HDF5 files are merged, the following structural differences are ob
 - **Datasets**:
   - Data from each sheet is concatenated along the merging dimension, ensuring that all possible combinations of varying parameters are represented in the merged file.
 
-These differences ensure that merged HDF5 files maintain the original hierarchical organization while accommodating data from multiple simulations.
+These differences ensure that merged HDF5 files maintain the original hierarchical organization while accommodating data from multiple simulations. **I AM NOT QUITE SURE WHAT IS THE MESSAGE THIS SENTENCE IS TRYING TO CONVEY**
 
 # Merging Requirements
 
 To merge multiple HDF5 files successfully, the following conditions must be met:
 
-- **Consistency Across Files**: All input files must have identical `default_parameters`, `sim_info`, `sheets`, `data_type`, `st_name`, `recorders`, and `experimental_protocols`.
+- **Consistency Across Files**: All input files must have identical `default_parameters`, `sim_info`, `sheets`, `data_type`, `st_name`, `recorders`, and `experimental_protocols`. **EARLIER YOU SAY THAT THE MERGED FILE HAS A LIST OF EXPERIMENTAL PROTOCOLS HERE YOU SAY IT HAS TO BE THE SAME?**
 - **Unique Varying Parameter**: There must be exactly one `varying_parameter` with distinct, non-overlapping values across the files. This ensures meaningful data aggregation. If no such parameter exists, or if multiple parameters differ, or if values overlap, the merge will not proceed.
-- **Uniform Model Parameters**: The parameters within each model subgroup must be consistent across all files. Any discrepancies will prevent the merge.
+- **Uniform Model Parameters**: The parameters within each model subgroup must be consistent across all files. Any discrepancies will prevent the merge. **WHAT KIND OF PARAMETERS - MODEL PARAMETERS?**
 
-These requirements ensure that the merged HDF5 files maintain a coherent and consistent structure, enabling accurate data representation and easy access.
+These requirements ensure that the merged HDF5 files maintain a coherent and consistent structure, enabling accurate data representation and easy access. **I WOULD DELETE THIS SENTENCE. IT DOESN'T CONVEY ANY INFORMATION**
 
 # Function Descriptions
-
+**WHERE WILL USER FIND THE FUNCTION?**
 ## `export_from_datastore_to_hdf5`
 The `export_from_datastore_to_hdf5` function is designed to export data from a Mozaik datastore into an HDF5 file, providing a structured and efficient way to store and retrieve large datasets. All essential information is stored as metadata within the HDF5 file.
 
