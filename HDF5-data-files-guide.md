@@ -189,33 +189,33 @@ Note that experiment parameters starts with 'experiments', whereas model paramet
 ```python
 from mozaik.meta_workflow.parameter_search import CombinationParameterSearch, SlurmSequentialBackend
 import numpy as np
-if True:
-    start_image = 0
-    end_image = 4
-    experiment_images_dir = [0]
-    experiment_num_images = [2]
-    experiment_num_trials = [1]
-    experiment_num_skipped_images = list(np.arange(start_image, end_image, experiment_num_images[0])) 
-    CombinationParameterSearch(
-        SlurmSequentialBackend(
-            num_threads=1,
-            num_mpi=16,
-            path_to_mozaik_env="/home/baroni/virt_env/mozaik_v1paper/bin/activate",
-            slurm_options=[
-                "--hint=nomultithread",
-                "-J StaticImages",
-                "-N 1-1",
-                # "-x w[4-12, 16-17]", #add here nodes to exclude
-            ],
-        ),
-        {
-         #'model_parameter: [0, 1, 2]' <- model parameter its values in the different simulations
-         "experiments.images_dir": experiment_images_dir, # in this case it's [0] and will be linked later to a specific
-         "experiments.num_skipped_images": experiment_num_skipped_images, # in this case it's [0, 3] and makes the two simulation show different images
-         "experiments.num_images": experiment_num_images, # num images to show per simulation: in this case it's [2]
-         "experiments.num_trials": experiment_num_trials, # num of times images are shown: [2]
-        }
-    ).run_parameter_search()
+
+start_image = 0
+end_image = 4
+experiment_images_dir = [0]
+experiment_num_images = [2]
+experiment_num_trials = [1]
+experiment_num_skipped_images = list(np.arange(start_image, end_image, experiment_num_images[0])) 
+CombinationParameterSearch(
+    SlurmSequentialBackend(
+        num_threads=1,
+        num_mpi=16,
+        path_to_mozaik_env="/home/baroni/virt_env/mozaik_v1paper/bin/activate",
+        slurm_options=[
+            "--hint=nomultithread",
+            "-J StaticImages",
+            "-N 1-1",
+            # "-x w[4-12, 16-17]", #add here nodes to exclude
+       ],
+    ),
+    {
+      #'model_parameter: [0, 1, 2]' <- model parameter its values in the different simulations
+      "experiments.images_dir": experiment_images_dir, # in this case it's [0] and will be linked later to a specific
+      "experiments.num_skipped_images": experiment_num_skipped_images, # in this case it's [0, 3] and makes the two simulation show different images
+      "experiments.num_images": experiment_num_images, # num images to show per simulation: in this case it's [2]
+      "experiments.num_trials": experiment_num_trials, # num of times images are shown: [2]
+    }
+).run_parameter_search()
 ```
 
 #### `run.py`
