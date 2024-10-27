@@ -48,7 +48,7 @@ The following describes the structure of an HDF5 file generated from a single Mo
 - **Model Subgroups**: Each model subgroup represents a set of parameters that define a specific simulation configuration.
   - **Attributes**:
     - `parameters`: A string representation of the parameters for the model. **ALL OR JUST THE ONES CHANGED FROM DEFAULT PARAMETERS?**
-
+**ISNT THE INDEX MISSING HERE**?
 - **Stimulus Subgroups**: Each stimulus subgroup contains data related to a specific stimulus.
   - **Attributes**:
     - `varying_parameters`: A list of parameters that vary across stimuli.
@@ -109,7 +109,7 @@ The `export_from_datastore_to_hdf5` function is designed to export data from a M
    - The process begins by setting up the necessary paths and loading model parameters from the base folder specified in the datastore. This is achieved using the `get_model_info_and_parameters` function. Differences between modified and default parameters are identified, and PyNN distribution parameters are serialized using the `serialize_parameters` function to ensure they can be stored as metadata.
 
 2. **Parameter Classification**:
-   - The function analyzes the list of stimuli to classify their parameters into constant and varying categories using the `classify_stimulus_parameters_into_constant_and_varying` function. Constant parameters remain unchanged across all stimuli, while varying parameters differ and are sorted to facilitate data organization.
+   - The function analyzes the list of stimuli to classify their parameters into constant and varying categories using the `classify_stimulus_parameters_into_constant_and_varying` function. Constant parameters remain unchanged across all stimuli, while varying parameters are sorted.
 
 3. **HDF5 Structure Creation**:
    - A new HDF5 file is initialized in the base folder. Metadata such as default parameters, simulation info, sheet names, stimulus name, and data type are added as attributes to the root of the file. For each model configuration, a subgroup is created using the `create_hdf5_structure` function. If no parameters are modified, this subgroup is named 'default'; otherwise, it is named based on the modified parameters. Within each model subgroup, a stimuli subgroup is created for the specified stimulus, storing both varying and constant parameters as attributes.
@@ -132,11 +132,11 @@ This function merges multiple HDF5 files into a single file, assuming they were 
 
 1. **Open Files**: 
    - Opens all input HDF5 files and initializes variables to store common information such as default parameters, simulation info, and sheet names.
-   - Ensures that all files have consistent metadata, including default parameters, info, sheets, data types, and stimulus names. This consistency is crucial for a successful merge, as discrepancies in these attributes will prevent merging.
+   - Ensures that all files have consistent metadata, including default parameters, info, sheets, data types, and stimulus names. 
 
 2. **Merge Data**: 
    - Identify the varying parameters that differ across the input files. This parameter is used to determine how the data should be merged.
-   - Combines data along the dimensions that vary across files, ensuring that all possible combinations of varying parameters are represented in the merged file.
+   - Combines data along the dimensions that vary across files, ensuring that all possible combinations of varying parameters are represented in the merged file. **ONLY ONE DIMENSION CAN VARY ACROSS FILES NO?**
 
 3. **Write Merged Data**: 
    - Writes the merged data to the output HDF5 file, maintaining the original hierarchical structure. This includes creating groups and subgroups for models and stimuli, and adding datasets for each sheet.
