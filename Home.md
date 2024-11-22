@@ -1,6 +1,5 @@
 Welcome to the CSNG wiki!
 
 ### [[Onboarding|Onboarding]]
-### [[Wintermute Guide|Wintermute Guide]]
+### [[Computing and Other Reseources|Computing and Other Reseources]]
 
-### [[HDF5 data files guide|HDF5 data files guide]]
