@@ -1,5 +1,5 @@
 ## Computing resources
-* [Wintermute]
+* [[Wintermute cluster|Wintermute guide]]
 * [University cluster] TODO
 * [CGG cluster] TODO
 
