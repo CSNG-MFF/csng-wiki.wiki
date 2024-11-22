@@ -1,0 +1,7 @@
+## Computing resources
+* [Wintermute]
+* [University cluster] TODO
+* [CGG cluster] TODO
+
+## Other resources
+* [Local Nextcloud](http://amnesia-compute.ms.mff.cuni.cz:48765/apps/dashboard/) service for data sharing
