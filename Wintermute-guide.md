@@ -9,7 +9,7 @@ This page describes how to access computer cluster Wintermute and how to use the
      - [Logging to Wintermute](#logging-to-wintermute)
 3. [Slurm usage guide](#slurm-usage-guide)
      - [Running a job on Slurm](#running-a-job-on-slurm)
-     - [Running a Jupyter notebook](#running-a-jupyter-notebool)
+     - [Running a Jupyter notebook](#running-a-jupyter-notebook)
 4. [Using VSCode (TODO LUCA)](#using-vscode)
 5. [Best usage practices](#best-usage-practices)
 
