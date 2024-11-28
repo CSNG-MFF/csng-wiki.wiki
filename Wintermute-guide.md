@@ -110,7 +110,7 @@ Run a Jupyter notebook on that node with srun:
 
 Access the jupyter session through a web page using the following link after replacing it with the suitable port number: http://localhost:portLocal/
 
-In certain situations you might be asked for a token/password. To access notebook connect to web page you will find in the console output of the srun command you executed on the wintermute node (note the token, port and node id will be different):
+In certain situations you might be asked for a token/password. To access notebook connect to web page you will find in the console output of the srun command you executed on the wintermute node that will look like this (note the token, port and node id will be different):
 
 `[I 2024-11-28 16:47:58.076 ServerApp]     http://127.0.0.1:22222/tree?token=84d6e08c3f55d87cc156038e250d69100e2c73145f694a21`
 
