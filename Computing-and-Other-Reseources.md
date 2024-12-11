@@ -1,6 +1,6 @@
 ## Computing resources
 * [[Wintermute cluster|Wintermute guide]]
-* [University cluster] TODO
+* [University cluster](https://www.mff.cuni.cz/en/hpc-cluster/general-information)
 * [CGG cluster] TODO
 
 ## Other resources
