@@ -28,7 +28,7 @@ Wintermute is the CSNG group computer cluster. It is currently composed by 17 no
 
 ## Setting-up an account on Wintermute
 
-To set up an account on Wintermute, contact the IT admin (admin@ksvi.mff.cuni.cz) and send him your RSA public key after running `ssh-keygen` (https://man7.org/linux/man-pages/man1/ssh-keygen.1.html). The key should be located in the `$HOME/.ssh/id_rsa.pub` file.
+To set up an account on Wintermute, contact the IT admin (admin@ksvi.mff.cuni.cz), put Jan Antolik in cc, and send him your RSA public key after running `ssh-keygen` (https://man7.org/linux/man-pages/man1/ssh-keygen.1.html). The key should be located in the $HOME/.ssh/id_rsa.pub` file.
 
 ## Logging to Wintermute
 
