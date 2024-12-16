@@ -47,8 +47,7 @@ The following describes the structure of an HDF5 file generated from a single Mo
 
 - **Model Subgroups**: Each model subgroup represents a set of parameters that define a specific simulation configuration.
   - **Attributes**:
-    - `parameters`: A string representation of the parameters for the model. **ALL OR JUST THE ONES CHANGED FROM DEFAULT PARAMETERS?**
-**ISNT THE INDEX MISSING HERE**?
+    - `parameters`: A string representation of all the parameters for the model. 
 - **Stimulus Subgroups**: Each stimulus subgroup contains data related to a specific stimulus.
   - **Attributes**:
     - `varying_parameters`: A list of parameters that vary across stimuli.
