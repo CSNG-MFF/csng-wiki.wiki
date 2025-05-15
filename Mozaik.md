@@ -57,7 +57,7 @@ The log file of the run is stored in the main result folder under the name `slur
 
 `20230131-135335[param.defaults]CombinationParamSearch{trial:[1]}/slurm_237566.out`
 
-This will contain all logging messages from the run, as well as any errors that happened during it. If your run is successful, the end of your log file should look something like this:
+This will contain all logging messages from the run, as well as any errors that happened during it. If your run is successful, your log file should contain a message similar to this towards its end:
 
 ```
 0    Stimulus 1/1 finished. Memory usage: 12825MB
