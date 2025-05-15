@@ -36,3 +36,33 @@ CombinationParameterSearch(
 
 Then the model will run 3x in parallel with the same experiment, but with different random seeds. To access nested parameters, use this notation: `'sheets.l4_cortex_exc.params.cell.params.tau_m': [8,9]`
 
+# Viewing experiment results
+## Results folder
+The results are stored in folder with following the naming format:
+
+```
+datetime[parameter_dir_name]CombinationParamSearch{parameter_names_and_values}/
+modelname_ParameterSearch_____paramname1:paramvalue_paramname2:paramvalue
+```
+
+For example: 
+```
+20230131-135335[param.defaults]CombinationParamSearch{trial:[1]}/
+SelfSustainedPushPull_ParameterSearch_____trial:1
+```
+
+## Run log
+
+The log file of the run is stored in the main result folder under the name `slurm_jobid.out`:
+
+`20230131-135335[param.defaults]CombinationParamSearch{trial:[1]}/slurm_237566.out`
+
+This will contain all logging messages from the run, as well as any errors that happened during it. If your run is successful, the end of your log file should look something like this:
+
+```
+0    Stimulus 1/1 finished. Memory usage: 12825MB
+0    Experiment 1/1 finished
+0    Total simulation run time: 118s
+0    Simulator run time: 73s (62%) 
+0    Mozaik run time: 44s (37%) 
+```
