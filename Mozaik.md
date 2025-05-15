@@ -1,23 +1,33 @@
 ## Mozaik
 
-Refer to the [Mozaik README](https://github.com/CSNG-MFF/mozaik) for installation and how to run Mozaik experiments locally on your computer.
+Refer to the [Mozaik README](https://github.com/CSNG-MFF/mozaik) for installation and how to run Mozaik experiments locally on your computer. 
+
+If you wish to run experiments on the wintermute cluster, follow the steps and best practices described in the [Wintermute guide](https://github.com/CSNG-MFF/csng-wiki/wiki/Wintermute-guide). Once logged in, you'll need to install Mozaik into a virtual environment as described above.
+
+## LSV1M model
+
+To run experiments, you'll need a V1 model. The code for the [first version of the V1 model used in our group](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012342) is accessible [here](https://github.com/CSNG-MFF/mozaik-models). To try this model, clone this repository, and move into the LSV1M directory.
+
+In this directory, all model parameters are stored in the `param` directory. The root parameter file in this directory is `param/defaults`. It refers to other files in the directory, forming a JSON-like tree structure.
+
+The `experiments.py` file contains the default suite of experiments used in the publication of this model: spontaneous activity (no input), fullfield drifting sinusoidal gratings and an experiment simulating the visual exploration of a natural image.
 
 ## Running experiments through Slurm
-To run the model through Slurm (which we use to schedule jobs on the cluster), run:
+To run the model through Slurm (which we use to schedule jobs on the cluster), you'll need to first set `[PATH_TO_ENV]` to the path to your mozaik virtual environment in `run_parameter_search.py`. It will most likely look something like this: `/home/username/virt_env/mozaik/bin/activate`.
 
-`python run_model_slurm.py run.py nest param/defaults`
+Then, run:
+
+`python run_parameter_search.py run.py nest param/defaults`
 
 You can see the jobs currently running on the cluster with `squeue`, summarized info about jobs with `sinfo`, and cancel your jobs with `scancel job_id` (e.g. `scancel 237444`). Naturally, you can only cancel your own jobs. 
 
-The script `run_model_slurm.py` has several useful options for setting up the Slurm job to run the experiment. I mostly only change the job name, and the `--exclude` parameter, where you can specify where your job should not run. If you know you'll be running a job that takes a long time (4h+), please schedule it such that you'll leave a node or so empty, unless it's the evening or the weekend.
+The script `run_parameter_search` has several useful options for setting up the Slurm job to run the experiment. I mostly only change the job name, and the `--exclude` parameter, where you can specify where your job should not run. If you know you'll be running a job that takes a long time (4h+), please schedule it such that you'll leave a node or so empty, unless it's the evening or the weekend.
 
 ## Modifying the experiments
 
-You can modify the basic runscript in `run.py`, and the experiment parameters in `experiments.py`. 
+You can modify the basic runscript in `run.py`, and the experiment parameters in `experiments.py`.
 
-At first, try to limit your run to only a few images! Because of the structure of the Mozaik framework, all the numpy arrays with the optogenetic stimulation data are generated before any experiment is run, and thus the runs can be quite memory intensive.
-
-## Changing model parameters
+## Changing model parameters 
 
 If you'll need to, you can change the model parameters dynamically in the `run_model_slurm.py` file. As an example, you can do:
 ```
@@ -66,3 +76,7 @@ This will contain all logging messages from the run, as well as any errors that 
 0    Simulator run time: 73s (62%) 
 0    Mozaik run time: 44s (37%) 
 ```
+
+## Loading and analyzing simulation data - getting started
+
+After running the experiments in the `LSV1M` directory, follow the steps of the jupyter notebook [here]() to load and visualize the saved experimental data.
