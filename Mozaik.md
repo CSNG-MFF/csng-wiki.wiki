@@ -2,7 +2,7 @@
 
 Refer to the [Mozaik publication](https://pubmed.ncbi.nlm.nih.gov/24368902/) for an overview of the Mozaik simulation framework, and the  [Mozaik README](https://github.com/CSNG-MFF/mozaik) for installation and how to run Mozaik experiments locally on your computer. 
 
-If you wish to run experiments on the wintermute cluster, follow the steps and best practices described in the [Wintermute guide](https://github.com/CSNG-MFF/csng-wiki/wiki/Wintermute-guide). Once logged in, you'll need to install Mozaik into a virtual environment as described above.
+If you wish to run experiments on the wintermute cluster, follow the steps and best practices described in the [Wintermute guide](https://github.com/CSNG-MFF/csng-wiki/wiki/Wintermute-guide). Once logged in, you'll need to install Mozaik into a virtual environment as described in the Mozaik README.
 
 ## LSV1M model
 
