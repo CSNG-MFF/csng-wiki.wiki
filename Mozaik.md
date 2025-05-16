@@ -10,6 +10,10 @@ To run experiments, you'll need a V1 model. The code for the [first version of t
 
 In this directory, all model parameters are stored in the `param` directory. The root parameter file in this directory is `param/defaults`. It refers to other files in the directory, forming a JSON-like tree structure.
 
+The `run.py` file is used to load the model, experiments, and run the simulations.
+
+The `model.py` file contains the model class that loads the model parameters from the root file of the parameter directory `param/defaults`, and creates the model instance.  
+
 The `experiments.py` file contains the default suite of experiments used in the publication of this model: spontaneous activity (no input), fullfield drifting sinusoidal gratings and an experiment simulating the visual exploration of a natural image.
 
 ## Running experiments through Slurm
