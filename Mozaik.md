@@ -95,4 +95,4 @@ This will contain all logging messages from the run, as well as any errors that 
 
 ## Loading and analyzing simulation data - getting started
 
-After running the experiments in the `LSV1M` directory, follow the steps of the jupyter notebook [here]() to load and visualize the saved experimental data.
+After running the experiments in the `LSV1M` directory, follow the steps of the jupyter notebook [here](https://github.com/CSNG-MFF/csng-wiki/blob/main/Mozaik_basic_analysis.ipynb) to load and visualize the saved experimental data.
