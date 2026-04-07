@@ -10,7 +10,7 @@ This page describes how to access computer cluster Wintermute and how to use the
 3. [Slurm usage guide](#slurm-usage-guide)
      - [Running a job on Slurm](#running-a-job-on-slurm)
      - [Running a Jupyter notebook](#running-a-jupyter-notebook)
-4. [Using VSCode (TODO LUCA)](#using-vscode)
+4. [Using VSCode (and other IDEs)](#using-vscode)
 5. [Best usage practices](#best-usage-practices)
 
 # Wintermute usage guide
@@ -115,6 +115,12 @@ In certain situations you might be asked for a token/password, which you will fi
 `[I 2024-11-28 16:47:58.076 ServerApp]     http://127.0.0.1:22222/tree?token=84d6e08c3f55d87cc156038e250d69100e2c73145f694a21`
 
 # Using VSCode
+Current agreement and **best practice** is that everyone **runs IDEs locally** on their machines and access files through `sshfs` running on their local machine using:
+
+```sshfs username@wintermute.ms.mff.cuni.cz:[remote_directory] path/to/mountpoint -o uid=$(id -u),gid=$(id -g)```
+
+Note: VSCode (and other IDEs) have the option to connect directly to wintermute. Over time, that turned out to be **bad practice**. IDEs log to the head node and flood it with processes in the background, this sometimes leads to freezing the cluster for everyone! (Note that the [head node](#wintermute-usage-guide) only has 2GB of RAM!)
+
 
 # Best usage practices
 
