@@ -20,8 +20,8 @@ Wintermute is the CSNG group computer cluster. It is currently composed by 17 no
 | Nodes       | CPU                          | Cores Number | L3 Cache | RAM    |
 |-------------|------------------------------|--------------|----------|--------|
 | head        | Intel(R) Xeon(R) Silver 4114 | 4            | 16 MB    | 2 GB   |
-| w1-8,10,12  | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 126 GB |
-| w9          | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 512 GB |
+| w1-4        | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 126 GB |
+| w5-10,12    | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 512 GB |
 | w11         | 2 × AMD EPYC 7302            | 2 × 16       | 128 MB   | 320 GB |
 | w13-15      | 2 × AMD EPYC 9384X           | 2 × 32       | 768 MB   | 1536 GB|
 | w16-17      | 2 × AMD EPYC 9384X           | 2 × 32       | 768 MB   | 768 GB |
